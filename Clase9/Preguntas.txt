@@ -1,0 +1,19 @@
+¿Qué es la herencia en Java?
+Es un mecanismo de la POO donde una clase (subclase o clase hija) adquiere atributos y métodos de otra clase (superclase o clase padre) usando la palabra clave extends. Permite reutilizar código y establecer una relación "es un" (por ejemplo, Rectangulo es una Figura). La clase hija puede usar los miembros heredados, sobrescribir métodos (@Override) y agregar los suyos propios.
+
+
+¿Cómo puede una clase hija inicializar los atributos de la clase padre?
+Con super(...) dentro de su constructor, llamando al constructor de la clase padre y pasándole los valores necesarios. Debe ser la primera línea del constructor de la hija. En tu código, por ejemplo:
+
+java
+public TrianguloEq(Coordenada centro, double lado) {
+    super(centro, calcularVertices(centro, lado)); // inicializa centro y vertices de Figura
+    this.lado = lado;
+}
+
+
+¿En qué casos se utilizan los modificadores de acceso public, private y protected?
+
+public: cuando el miembro debe ser accesible desde cualquier clase, sin restricciones (por ejemplo, los métodos que forman la interfaz pública de uso de la clase, como area() o desplazar()).
+private: cuando el atributo o método solo debe usarse dentro de la misma clase, para proteger su estado interno (encapsulamiento). Por ejemplo, lado en TrianguloEq o x, y en Coordenada.
+protected: cuando el miembro debe ser visible dentro de la misma clase, del mismo paquete, y además accesible por las subclases aunque estén en otro paquete. Es el caso ideal para atributos de una clase padre que las clases hijas necesitan usar directamente, como centro y vertices en Figura.
